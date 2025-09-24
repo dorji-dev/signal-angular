@@ -38,11 +38,11 @@ export class ProductsService {
   private baseUrl = 'https://dummyjson.com/products';
   private queryClient = inject(QueryClient);
 
-  getProducts = (limit: number = 5) =>
+  getProducts = (limit: number = 5, query: string = '') =>
     queryOptions<ProductsResponse, Error, ProductsResponse>({
-      queryKey: ['products', limit],
+      queryKey: ['products', limit, query],
       queryFn: () =>
-        lastValueFrom(this.http.get<ProductsResponse>(`${this.baseUrl}?limit=${limit}`)),
+        lastValueFrom(this.http.get<ProductsResponse>(`${this.baseUrl}?limit=${limit}&q=${query}`)),
       staleTime: 5 * 60 * 1000,
     });
 

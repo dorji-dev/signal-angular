@@ -26,6 +26,7 @@ export class DemoComponent {
   count = signal(0);
   firstName = signal('John');
   lastName = signal('Doe');
+  searchQuery = signal('');
 
   inputValue = input.required<string>();
   notifyParent = output<string>();
@@ -38,7 +39,7 @@ export class DemoComponent {
 
   fullName = computed(() => `${this.firstName()} ${this.lastName()}`);
 
-  productsQuery = injectQuery(() => this.productsService.getProducts());
+  productsQuery = injectQuery(() => this.productsService.getProducts(5, this.searchQuery()));
 
   increment() {
     this.count.set(this.count() + 1);
